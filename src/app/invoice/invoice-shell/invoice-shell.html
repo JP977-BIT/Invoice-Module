@@ -1,0 +1,27 @@
+<div class="invoice-shell">
+  <app-progress-bar [currentStep]="currentStep"></app-progress-bar>
+
+  <div class="step-content">
+    @if (currentStep === 1) {
+      <app-client-selection></app-client-selection>
+    }
+    @if (currentStep === 2) {
+      <app-line-items></app-line-items>
+    }
+    @if (currentStep === 3) {
+      <app-confirm></app-confirm>
+    }
+  </div>
+
+  <div class="nav-buttons">
+    <button mat-stroked-button (click)="previousStep()" [disabled]="currentStep === 1">Back</button>
+
+    @if (currentStep < 3) {
+      <button mat-flat-button color="primary" (click)="nextStep()">Next</button>
+    }
+
+    @if (currentStep === 3) {
+      <button mat-flat-button color="primary" (click)="saveInvoice()">Save Invoice</button>
+    }
+  </div>
+</div>

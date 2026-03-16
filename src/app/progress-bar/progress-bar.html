@@ -1,0 +1,28 @@
+<div class="progress-wrapper">
+  <!--Step indicator/Dots-->
+  <div class="indicator">
+    <div
+      *ngFor="let step of steps; let i = index"
+      class="step-indicator"
+      [class.active]="i"
+      +
+      1=""
+      =""
+      ="currentStep"
+      [class.complete]="i + 1 < currentStep"
+    >
+      <div class="step-circle">
+        <!--Show a checkmark if completed, otherwise show the number-->
+        <span *ngIf="i + 1 < currentStep">✓</span>;
+        <span *ngIf="i + 1 >= currentStep">{{ i + 1 }}</span>
+      </div>
+
+      <span class="step-label">{{ step.label }}</span
+      >; <span class="step-description">{{ step.description }}</span
+      >;
+    </div>
+  </div>
+
+  <!--The actual material Progress bar-->
+  <mat-progress-bar mode="determinate" [value]="progressValue"></mat-progress-bar>
+</div>

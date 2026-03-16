@@ -1,0 +1,33 @@
+<div class="client-selection">
+  <h2>Select a client</h2>
+
+  <!--Client selection-->
+  <mat-form-field appearance="outline" class="searchfield">
+    <mat-label>Search clients</mat-label>
+    <input matInput [(ngModel)]="searchTerm" placeholder="Type a client name..." />
+  </mat-form-field>
+
+  <!-- Scrollable client list -->
+  <mat-selection-list [multiple]="false" class="client-list">
+    @for (client of filteredClients; track client.id) {
+      <mat-list-option
+        [value]="client"
+        [selected]="isSelected(client)"
+        (click)="selectClient(client)"
+      >
+        <span matListItemTitle>{{ client.name }}</span>
+        <span matListItemLine>{{ client.email }}</span>
+        <span matListItemLine>{{ client.address }}</span>
+      </mat-list-option>
+    } @empty {
+      <p class="no-results">No clients found matching "{{ searchTerm }}"</p>
+    }
+  </mat-selection-list>
+
+  <!-- Show selected client confirmation -->
+  @if (invoice.invoiceData.client) {
+    <div class="selected-confirmation">
+      Selected: <strong>{{ invoice.invoiceData.client.name }}</strong>
+    </div>
+  }
+</div>
