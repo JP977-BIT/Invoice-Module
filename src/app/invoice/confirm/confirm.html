@@ -1,1 +1,103 @@
-<p>confirm works!</p>
+<div class="invoice-preview">
+  <!-- Invoice header -->
+  <div class="invoice-header">
+    <div class="company-details">
+      <h1 class="company-name">RevOnline</h1>
+      <p>123 Business Park, Gauteng</p>
+      <p>info@revonline.co.za</p>
+    </div>
+    <div class="invoice-meta">
+      <h2 class="invoice-title">INVOICE</h2>
+      <table class="meta-table">
+        <tr>
+          <td class="meta-label">Invoice No:</td>
+          <td class="meta-value">
+            {{ invoice.invoiceData.invoiceNumber || 'INV-0001' }}
+          </td>
+        </tr>
+        <tr>
+          <td class="meta-label">Date:</td>
+          <td class="meta-value">
+            {{ formatDate(invoice.invoiceData.invoiceDate) }}
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Bill to section -->
+  <div class="bill-to">
+    <h3 class="section-label">Bill To</h3>
+    @if (invoice.invoiceData.client) {
+      <p class="client-name">{{ invoice.invoiceData.client.name }}</p>
+      <p>{{ invoice.invoiceData.client.email }}</p>
+      <p>{{ invoice.invoiceData.client.address }}</p>
+    } @else {
+      <p class="no-client">No client selected</p>
+    }
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Line items table -->
+  <table mat-table [dataSource]="invoice.invoiceData.lineItems" class="items-table">
+    <ng-container matColumnDef="stockcode">
+      <th mat-header-cell *matHeaderCellDef>Code</th>
+      <td mat-cell *matCellDef="let item">{{ item.stockcode }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Description</th>
+      <td mat-cell *matCellDef="let item">{{ item.description }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef class="text-right">Qty</th>
+      <td mat-cell *matCellDef="let item" class="text-right">{{ item.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="unitPrice">
+      <th mat-header-cell *matHeaderCellDef class="text-right">Unit Price</th>
+      <td mat-cell *matCellDef="let item" class="text-right">
+        {{ formatCurrency(item.unitPrice) }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="lineTotal">
+      <th mat-header-cell *matHeaderCellDef class="text-right">Total</th>
+      <td mat-cell *matCellDef="let item" class="text-right">
+        {{ formatCurrency(lineTotal(item)) }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <hr class="divider" />
+
+  <!-- Totals -->
+  <div class="totals-section">
+    <div class="totals-table">
+      <div class="totals-row">
+        <span class="totals-label">Subtotal (excl. VAT)</span>
+        <span class="totals-value">{{ formatCurrency(invoice.subTotal) }}</span>
+      </div>
+      <div class="totals-row">
+        <span class="totals-label">VAT (15%)</span>
+        <span class="totals-value">{{ formatCurrency(invoice.vatAmount) }}</span>
+      </div>
+      <div class="totals-row grand-total">
+        <span class="totals-label">Total (incl. VAT)</span>
+        <span class="totals-value">{{ formatCurrency(invoice.totalIncVat) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="invoice-footer">
+    <p>Thank you for your business!</p>
+  </div>
+</div>

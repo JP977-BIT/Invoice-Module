@@ -1,0 +1,152 @@
+.invoice-preview {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 48px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.company-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #6750a4;
+  margin: 0 0 8px 0;
+}
+
+.company-details p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.invoice-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 12px 0;
+  text-align: right;
+}
+
+.meta-table {
+  border-collapse: collapse;
+}
+
+.meta-label {
+  color: #888;
+  padding-right: 16px;
+  font-size: 13px;
+}
+
+.meta-value {
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 24px 0;
+}
+
+/* Bill to */
+.bill-to {
+  margin-bottom: 8px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin: 0 0 8px 0;
+}
+
+.client-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.bill-to p {
+  margin: 2px 0;
+  color: #555;
+}
+
+.no-client {
+  color: #e53935;
+  font-style: italic;
+}
+
+/* Line items table */
+.items-table {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+/* Totals */
+.totals-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.totals-table {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.totals-label {
+  color: #666;
+}
+
+.totals-value {
+  font-weight: 500;
+}
+
+.grand-total {
+  border-top: 2px solid #333;
+  padding-top: 8px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.grand-total .totals-label,
+.grand-total .totals-value {
+  color: #333;
+  font-weight: 700;
+}
+
+/* Footer */
+.invoice-footer {
+  margin-top: 48px;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  font-style: italic;
+}
